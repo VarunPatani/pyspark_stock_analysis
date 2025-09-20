@@ -1,0 +1,9 @@
+yfinance
+pyspark
+pandas
+matplotlib
+ipykernel
+findspark
+numpy
+seaborn
+matplotlib

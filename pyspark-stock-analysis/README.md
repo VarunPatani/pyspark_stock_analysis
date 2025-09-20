@@ -1,75 +1,79 @@
-# Project Title: PySpark Stock Analysis
+# PySpark Stock Analysis Project
 
-## Project Overview
-This project aims to analyze daily stock price movements for Apple Inc. (AAPL) using PySpark. The analysis includes calculating daily returns and a 10-day moving average of the stock prices over the last five years. The project utilizes the yfinance library to download stock data and PySpark for efficient data processing.
+## Overview
+
+This project demonstrates a comprehensive analysis of historical stock data using Apache Spark's Python API (PySpark). It showcases various data processing, cleaning, and analysis techniques on time-series financial data. The primary goal is to extract meaningful insights, calculate key financial metrics, and visualize the results.
+
+The analysis is performed on Apple Inc. (AAPL) stock data from 2019 to 2024.
+
+## Features & Analysis Performed
+
+*   **Data Ingestion**: Fetches historical stock data using the `yfinance` library.
+*   **Data Cleaning**: Handles data type inference, renames columns, and prepares the dataset for analysis.
+*   **Time-Based Aggregations**: Performs weekly and monthly aggregations to calculate Open, High, Low, Close (OHLC), and total Volume.
+*   **Return Calculation**: Computes daily and monthly percentage returns which is also used to identify the volatility of the stock.
+*   **Technical Indicators**:
+    *   **Simple Moving Averages (SMA)**: Calculates and plots 50-day and 200-day SMAs.
+*   **Spark SQL Integration**: Demonstrates the use of Spark SQL to query DataFrames and perform aggregations.
+*   **Data Visualization**: Uses `matplotlib` and `seaborn` to plot distributions, returns, and moving averages.
 
 ## Project Structure
+
 ```
-pyspark-stock-analysis
-├── data
-│   └── raw
-├── notebooks
-│   └── stock_analysis.ipynb
-├── src
-│   ├── analysis.py
-│   └── data_ingestion.py
-├── requirements.txt
-└── README.md
+pyspark-stock-analysis/
+├── data/
+│   └── raw/
+│       └── AAPL_data.csv   # Raw data is stored here
+├── notebooks/
+│   └── AAPL001.ipynb       # Main Jupyter Notebook for analysis
+├── src/
+│   ├── data_ingestion.py   # Script to download stock data
+│   └── analysis.py         # (Optional) Module for analysis functions
+├── README.md               # This file
+└── requirements.txt        # Python dependencies
 ```
 
-## Setup Instructions
-1. **Create a Virtual Environment**:
-   - Navigate to the project directory.
-   - Create a virtual environment:
-     ```
-     python -m venv venv
-     ```
-   - Activate the virtual environment:
-     - On Windows:
-       ```
-       venv\Scripts\activate
-       ```
-     - On macOS/Linux:
-       ```
-       source venv/bin/activate
-       ```
+## Prerequisites
 
-2. **Install Required Packages**:
-   - Install the dependencies listed in `requirements.txt`:
-     ```
-     pip install -r requirements.txt
-     ```
+Before running the project, ensure you have the following installed:
+1.  **Java 17**: Required for Apache Spark.
+2.  **Apache Spark**: Download and set up Spark on your system. Make sure `SPARK_HOME` and `PATH` environment variables are configured correctly.
+3.  **Python 3.8+**
 
-## Project Goals
-- Download the last 5 years of stock data for Apple Inc. (AAPL) using the yfinance library.
-- Calculate daily returns and a 10-day moving average of the stock prices.
-- Perform exploratory data analysis and visualize the results using Jupyter Notebook.
+## Setup and Installation
 
-## Usage
-1. **Data Ingestion**:
-   - Run the `data_ingestion.py` script to download the stock data:
-     ```python
-     from src.data_ingestion import download_stock_data
-     download_stock_data('AAPL', '2018-01-01', '2023-01-01')
-     ```
+1.  **Clone the repository:**
+    ```bash
+    git clone <your-repository-url>
+    cd pyspark-stock-analysis
+    ```
 
-2. **Data Analysis**:
-   - Use the `analysis.py` script to calculate daily returns and moving averages:
-     ```python
-     import pandas as pd
-     from src.analysis import calculate_daily_returns, calculate_moving_average
+2.  **Install Python dependencies:**
+    It is recommended to use a virtual environment.
+    ```bash
+    python -m venv venv
+    source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
+    pip install -r requirements.txt
+    ```
 
-     data = pd.read_csv('data/raw/AAPL_data.csv')
-     data = calculate_daily_returns(data)
-     data = calculate_moving_average(data)
-     ```
+## How to Run
 
-3. **Exploratory Data Analysis**:
-   - Open the `notebooks/stock_analysis.ipynb` Jupyter Notebook to visualize the results.
+The entire analysis is contained within the `notebooks/AAPL001.ipynb` Jupyter Notebook.
 
-## Example Visualizations
-- Daily Returns: A line chart showing the daily percentage change in stock prices.
-- 10-Day Moving Average: A line chart overlaying the moving average on the stock's closing price.
+1.  **Start Jupyter Notebook:**
+    ```bash
+    jupyter notebook
+    ```
 
-## Conclusion
-By following this project structure and instructions, you will gain hands-on experience with Hadoop and Spark concepts while analyzing stock price movements using PySpark.
+2.  **Open and Run the Notebook:**
+    *   Navigate to `notebooks/` and open `AAPL001.ipynb`.
+    *   The notebook is designed to be run sequentially from top to bottom.
+    *   The first time you run it, the `data_ingestion` script will be called to download the AAPL stock data and save it to `data/raw/AAPL_data.csv`. On subsequent runs, it will use the existing file.
+    *   Execute each cell to see the data transformations, analyses, and visualizations.
+
+## Key Technologies
+
+*   **Apache Spark (PySpark)**: For large-scale, distributed data processing.
+*   **Pandas**: For data manipulation and as an interface for plotting libraries.
+*   **Matplotlib & Seaborn**: For data visualization.
+*   **Jupyter Notebook**: As the interactive environment for analysis.
